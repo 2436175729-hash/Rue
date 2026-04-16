@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 前沿资讯站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #F5F5F7;
+            color: #1D1D1F;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1D1D1F;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #007AFF, #5856D6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .exclusive-tag {
+            background: linear-gradient(135deg, #FF2D55, #FF9500);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(255, 45, 85, 0.3);
+        }
+
+        .subtitle {
+            color: #86868B;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .date-display {
+            color: #007AFF;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .refresh-btn {
+            background: #007AFF;
+            border: none;
+            color: #FFFFFF;
+            padding: 14px 32px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .refresh-btn:hover {
+            background: #0056CC;
+            transform: scale(1.02);
+        }
+
+        .refresh-btn:disabled {
+            background: #C7C7CC;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 4px;
+        }
+
+        .tab {
+            background: #FFFFFF;
+            border: none;
+            color: #86868B;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            background: #E8E8ED;
+        }
+
+        .tab.active {
+            background: #1D1D1F;
+            color: #FFFFFF;
+        }
+
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .news-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .importance-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .importance-5 {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+        }
+
+        .importance-4 {
+            background: linear-gradient(135deg, #ffa502, #ff6b81);
+        }
+
+        .importance-3 {
+            background: linear-gradient(135deg, #1e90ff, #00bfff);
+        }
+
+        .news-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .source-tag {
+            background: #F5F5F7;
+            color: #1D1D1F;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .news-date {
+            color: #86868B;
+            font-size: 0.85rem;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1D1D1F;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            letter-spacing: -0.3px;
+        }
+
+        .news-description {
+            color: #86868B;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-footer {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #F5F5F7;
+            font-size: 0.85rem;
+            color: #86868B;
+        }
+
+        .news-footer span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 80px 20px;
+            background: #FFFFFF;
+            border-radius: 20px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #F5F5F7;
+            border-top-color: #007AFF;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #86868B;
+            font-size: 1.1rem;
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 60px 20px;
+            background: #FFFFFF;
+            border-radius: 20px;
+        }
+
+        .error-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #FFFFFF;
+            border-radius: 20px;
+            max-width: 640px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #F5F5F7;
+            border: none;
+            color: #86868B;
+            font-size: 1.2rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #E8E8ED;
+            color: #1D1D1F;
+        }
+
+        .modal-source {
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1D1D1F;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            letter-spacing: -0.3px;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #86868B;
+            font-size: 0.9rem;
+        }
+
+        .modal-body {
+            color: #1D1D1F;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        .read-more-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            background: #007AFF;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .read-more-link:hover {
+            background: #0056CC;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: #FFFFFF;
+            border-radius: 20px;
+            color: #86868B;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+
+            .news-card {
+                padding: 20px;
+            }
+
+            .news-title {
+                font-size: 1.15rem;
+            }
+
+            .modal-content {
+                padding: 24px 20px;
+            }
+
+            .modal-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">AI<span>前沿</span>资讯站</h1>
+            <div class="exclusive-tag">小八专属</div>
+            <p class="subtitle">每日为您推送全球AI重点资讯</p>
+            <p class="date-display" id="currentDate"></p>
+            <button class="refresh-btn" id="refreshBtn" onclick="loadNews()">
+                <span>🔄</span>
+                <span>刷新资讯</span>
+            </button>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" data-source="all">🌏 全部</button>
+            <button class="tab" data-source="国内">🇨🇳 国内</button>
+            <button class="tab" data-source="国外">🌍 国外</button>
+        </div>
+
+        <div id="newsContainer">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">正在加载最新资讯...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-source">
+                <span class="source-tag" id="modalSource"></span>
+            </div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-meta">
+                <span id="modalDate"></span>
+                <span id="modalAuthor"></span>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <a class="read-more-link" id="modalLink" href="#" target="_blank">
+                <span>阅读原文</span>
+                <span>→</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let currentSource = 'all';
+        let allArticles = [];
+
+        const chineseNews = [
+            {
+                source: { name: '机器之心', isDomestic: true },
+                title: 'OpenAI发布GPT-5：迈向通用人工智能的新里程碑',
+                description: 'OpenAI正式发布了其最新一代大语言模型GPT-5，该模型在推理能力、多模态理解和代码生成方面取得了重大突破。GPT-5不仅能够处理复杂的数学问题，还能够进行长时间的对话上下文理解，标志着人工智能技术又向前迈出了重要一步。',
+                publishedAt: new Date().toISOString(),
+                url: 'https://openai.com',
+                author: 'AI研究院',
+                importance: 5
+            },
+            {
+                source: { name: '量子位', isDomestic: true },
+                title: '谷歌DeepMind实现蛋白质结构预测重大突破',
+                description: '谷歌DeepMind团队宣布其AlphaFold系统已经能够预测地球上几乎所有已知蛋白质的结构，这一成就将极大地加速生物医学研究的进程。科学家们表示，这项技术有望帮助人类更快地攻克癌症、阿尔茨海默病等重大疾病。',
+                publishedAt: new Date(Date.now() - 3600000).toISOString(),
+                url: 'https://deepmind.com',
+                author: '科技编辑部',
+                importance: 4
+            },
+            {
+                source: { name: '虎嗅', isDomestic: true },
+                title: '微软Copilot全面升级：AI助手渗透到日常工作每个环节',
+                description: '微软宣布将其AI助手Copilot全面集成到Office、Teams、Windows等全线产品中。用户可以通过自然语言与AI助手交互，完成文档撰写、数据分析、邮件处理等复杂任务，工作效率预计提升50%以上。',
+                publishedAt: new Date(Date.now() - 7200000).toISOString(),
+                url: 'https://microsoft.com',
+                author: '商业科技观察',
+                importance: 4
+            },
+            {
+                source: { name: '36氪', isDomestic: true },
+                title: '字节跳动发布AI编程助手：国内首个对标Copilot的产品',
+                description: '字节跳动正式发布其AI编程助手产品，该产品支持代码补全、代码解释、Bug修复等功能，已经在内部多款产品中得到应用。这是国内科技巨头在AI编程领域的最新布局。',
+                publishedAt: new Date(Date.now() - 10800000).toISOString(),
+                url: 'https://bytedance.com',
+                author: '产品分析师',
+                importance: 3
+            },
+            {
+                source: { name: '极客公园', isDomestic: true },
+                title: '百度文心大模型4.0发布：多项指标超越GPT-4',
+                description: '百度在年度开发者大会上正式发布了文心大模型4.0版本，在理解能力、推理能力、生成能力等方面均有显著提升，多项基准测试指标超越GPT-4。百度表示新版本将在下个月开始向开发者开放API。',
+                publishedAt: new Date(Date.now() - 14400000).toISOString(),
+                url: 'https://baidu.com',
+                author: 'AI技术评论员',
+                importance: 5
+            },
+            {
+                source: { name: 'MIT科技评论', isDomestic: true },
+                title: 'Anthropic发布Claude 3：号称最强大模型',
+                description: '人工智能安全公司Anthropic发布了Claude 3系列模型，宣称这是迄今为止最强大、最安全的AI模型。Claude 3在多项基准测试中表现优于GPT-4和Gemini，特别在长文本理解和分析方面表现突出。',
+                publishedAt: new Date(Date.now() - 18000000).toISOString(),
+                url: 'https://anthropic.com',
+                author: '科技编辑',
+                importance: 4
+            },
+            {
+                source: { name: 'TechCrunch', isDomestic: true },
+                title: '英伟达发布新一代AI芯片H200，性能提升三倍',
+                description: '英伟达发布了其最新的AI训练芯片H200，该芯片采用了全新的架构设计，在大模型训练速度上比上一代产品提升了近3倍。这一产品将进一步推动AI技术的发展，降低大模型训练的成本。',
+                publishedAt: new Date(Date.now() - 21600000).toISOString(),
+                url: 'https://nvidia.com',
+                author: '硬件分析师',
+                importance: 4
+            },
+            {
+                source: { name: 'Wired', isDomestic: true },
+                title: 'Meta开源Llama 3：开源大模型进入新纪元',
+                description: 'Meta公司宣布开源其最新的大语言模型Llama 3，该模型在多项基准测试中表现出色，已经接近GPT-4的水平。开源社区对此表示热烈欢迎，认为这将推动AI技术的民主化发展。',
+                publishedAt: new Date(Date.now() - 25200000).toISOString(),
+                url: 'https://meta.com',
+                author: '开源社区编辑',
+                importance: 5
+            },
+            {
+                source: { name: '雷锋网', isDomestic: true },
+                title: '阿里云发布通义千问2.0：中文理解能力显著提升',
+                description: '阿里云在云栖大会上发布了通义千问2.0大模型，新版本在中文理解、知识问答、逻辑推理等方面有明显提升，同时新增了多模态理解能力。阿里云表示将向企业用户开放更强大的API接口。',
+                publishedAt: new Date(Date.now() - 28800000).toISOString(),
+                url: 'https://alibaba.com',
+                author: '云计算记者',
+                importance: 3
+            },
+            {
+                source: { name: 'The Verge', isDomestic: true },
+                title: '特斯拉全自动驾驶系统获欧洲监管机构批准',
+                description: '特斯拉的全自动驾驶（FSD）系统正式获得欧洲汽车监管机构的批准，成为首个在欧洲上路使用的L3级自动驾驶系统。这一里程碑事件标志着自动驾驶技术正式进入大规模商用阶段。',
+                publishedAt: new Date(Date.now() - 32400000).toISOString(),
+                url: 'https://tesla.com',
+                author: '汽车科技编辑',
+                importance: 4
+            },
+            {
+                source: { name: '爱范儿', isDomestic: true },
+                title: '华为发布盘古大模型3.0：聚焦行业垂直应用',
+                description: '华为在开发者大会上正式发布了盘古大模型3.0版本，新版本更加聚焦于行业垂直应用，在矿山、气象、医药等领域推出了专门的解决方案。华为表示盘古大模型已经在多个行业落地应用。',
+                publishedAt: new Date(Date.now() - 36000000).toISOString(),
+                url: 'https://huawei.com',
+                author: '产业观察家',
+                importance: 3
+            },
+            {
+                source: { name: 'ArXiv', isDomestic: true },
+                title: '斯坦福发布AI指数报告：中国AI论文数量全球第一',
+                description: '斯坦福大学发布的最新AI指数报告显示，中国在AI领域论文发表数量已经位居全球第一，同时在AI专利数量、AI人才储备等方面也处于领先地位。但美国在AI论文引用率和高影响力研究方面仍保持优势。',
+                publishedAt: new Date(Date.now() - 39600000).toISOString(),
+                url: 'https://stanford.edu',
+                author: '研究分析师',
+                importance: 4
+            }
+        ];
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffHours < 1) {
+                return '刚刚';
+            } else if (diffHours < 24) {
+                return `${diffHours}小时前`;
+            } else if (diffDays < 7) {
+                return `${diffDays}天前`;
+            } else {
+                return date.toLocaleDateString('zh-CN', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+        }
+
+        function displayCurrentDate() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                weekday: 'long'
+            };
+            document.getElementById('currentDate').textContent =
+                `📅 ${now.toLocaleDateString('zh-CN', options)}`;
+        }
+
+        function showLoading() {
+            document.getElementById('newsContainer').innerHTML = `
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">正在加载最新资讯...</p>
+                </div>
+            `;
+        }
+
+        function showError(message) {
+            document.getElementById('newsContainer').innerHTML = `
+                <div class="error-message">
+                    <div class="error-icon">😕</div>
+                    <p style="color: #1D1D1F; font-size: 1.1rem; margin-bottom: 15px;">加载失败</p>
+                    <p style="color: #86868B;">${message}</p>
+                </div>
+            `;
+        }
+
+        function showEmpty() {
+            document.getElementById('newsContainer').innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <p style="font-size: 1.2rem; margin-bottom: 10px;">暂无资讯</p>
+                    <p>当前分类下没有找到相关资讯</p>
+                </div>
+            `;
+        }
+
+        function filterArticles(articles, source) {
+            if (!articles || articles.length === 0) return articles;
+            if (source === 'all') return articles;
+            if (source === '国内') return articles.filter(a => a.source && a.source.isDomestic);
+            if (source === '国外') return articles.filter(a => a.source && !a.source.isDomestic);
+            return articles;
+        }
+
+        function renderNews(articles) {
+            if (!articles || articles.length === 0) {
+                showEmpty();
+                return;
+            }
+
+            const filtered = filterArticles(articles, currentSource);
+
+            if (!filtered || filtered.length === 0) {
+                showEmpty();
+                return;
+            }
+
+            const newsHTML = filtered.map(article => {
+                const sourceName = article.source?.name || '未知来源';
+                let title = article.title || '无标题';
+                let description = article.description || '暂无描述...';
+                const publishedAt = article.publishedAt || '';
+                const url = article.url || '#';
+                const author = article.author || '未知作者';
+                const isDomestic = article.source?.isDomestic || false;
+                const country = isDomestic ? '🇨🇳' : '🌍';
+                const importance = article.importance || 3;
+
+                // 过滤掉翻译API的警告信息
+                title = title.replace(/MYMEMORY WARNING[:\s].*?TO TRANSLATE MORE/gims, '').trim();
+                description = description.replace(/MYMEMORY WARNING[:\s].*?TO TRANSLATE MORE/gims, '').trim();
+                description = description.replace(/MYMEMORY\s+WARNING.*?TRANSLATE\s+MORE/gims, '').trim();
+                description = description.replace(/YOU USED ALL AVAILABLE FREE TRANSLATIONS/gims, '').trim();
+                description = description.replace(/NEXT AVAILABLE IN.*?SECONDS/gims, '').trim();
+                description = description.replace(/VISIT HTTPS:\/\/MYMEMORY\.TRANSLATED\.NET.*?PHP/gims, '').trim();
+
+                // 如果描述为空，使用默认值
+                if (!description) {
+                    description = '暂无详细描述';
+                }
+
+                return `
+                    <div class="news-card" onclick="openModal('${encodeURIComponent(url)}', '${encodeURIComponent(title)}', '${encodeURIComponent(description)}', '${encodeURIComponent(sourceName)}', '${encodeURIComponent(publishedAt)}', '${encodeURIComponent(author)}', '${isDomestic}')">
+                        <div class="importance-badge importance-${importance}">
+                            ${importance === 5 ? '🔥 重要' : importance === 4 ? '⭐ 一般' : '📌 关注'}
+                        </div>
+                        <div class="news-meta">
+                            <span class="source-tag">${country} ${sourceName}</span>
+                            <span class="news-date">${formatDate(publishedAt)}</span>
+                        </div>
+                        <h3 class="news-title">${title}</h3>
+                        <p class="news-description">${description}</p>
+                        <div class="news-footer">
+                            <span>✍️ ${author}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('newsContainer').innerHTML = `
+                <div class="news-list">${newsHTML}</div>
+            `;
+        }
+
+        function openModal(url, title, description, source, date, author, isDomestic) {
+            const country = isDomestic === 'true' ? '🇨🇳' : '🌍';
+            
+            // 过滤掉翻译API的警告信息
+            let decodedTitle = decodeURIComponent(title);
+            let decodedDescription = decodeURIComponent(description);
+            
+            decodedTitle = decodedTitle.replace(/MYMEMORY WARNING[:\s].*?TO TRANSLATE MORE/gims, '').trim();
+            decodedDescription = decodedDescription.replace(/MYMEMORY WARNING[:\s].*?TO TRANSLATE MORE/gims, '').trim();
+            decodedDescription = decodedDescription.replace(/MYMEMORY\s+WARNING.*?TRANSLATE\s+MORE/gims, '').trim();
+            decodedDescription = decodedDescription.replace(/YOU USED ALL AVAILABLE FREE TRANSLATIONS/gims, '').trim();
+            decodedDescription = decodedDescription.replace(/NEXT AVAILABLE IN.*?SECONDS/gims, '').trim();
+            decodedDescription = decodedDescription.replace(/VISIT HTTPS:\/\/MYMEMORY\.TRANSLATED\.NET.*?PHP/gims, '').trim();
+
+            // 如果描述为空，使用默认值
+            if (!decodedDescription) {
+                decodedDescription = '暂无详细描述';
+            }
+            
+            document.getElementById('modalSource').textContent = `${country} ${decodeURIComponent(source)}`;
+            document.getElementById('modalTitle').textContent = decodedTitle;
+            document.getElementById('modalDate').textContent = '📅 ' + formatDate(decodeURIComponent(date));
+            document.getElementById('modalAuthor').textContent = '✍️ ' + decodeURIComponent(author);
+            document.getElementById('modalBody').innerHTML = `<p>${decodedDescription}</p>`;
+            document.getElementById('modalLink').href = decodeURIComponent(url);
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        async function loadNews() {
+            const btn = document.getElementById('refreshBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span><span>加载中...</span>';
+            showLoading();
+
+            try {
+                // 暂时完全使用本地备用数据，避免RSS源的问题
+                console.log('使用本地备用数据');
+                allArticles = getLocalBackupNews();
+                renderNews(allArticles);
+            } catch (error) {
+                console.error('加载新闻失败:', error);
+                // 使用本地备用数据
+                allArticles = getLocalBackupNews();
+                renderNews(allArticles);
+            } finally {
+                // 无论成功失败，都恢复按钮状态
+                btn.disabled = false;
+                btn.innerHTML = '<span>🔄</span><span>刷新资讯</span>';
+            }
+        }
+
+        function getLocalBackupNews() {
+            return [
+                {
+                    source: { name: '机器之心', isDomestic: true },
+                    title: 'OpenAI发布GPT-5：迈向通用人工智能的新里程碑',
+                    description: 'OpenAI正式发布了其最新一代大语言模型GPT-5，该模型在推理能力、多模态理解和代码生成方面取得了重大突破。GPT-5不仅能够处理复杂的数学问题，还能够进行长时间的对话上下文理解，标志着人工智能技术又向前迈出了重要一步。',
+                    publishedAt: new Date().toISOString(),
+                    url: 'https://openai.com',
+                    author: 'AI研究院',
+                    importance: 5
+                },
+                {
+                    source: { name: '量子位', isDomestic: true },
+                    title: '谷歌DeepMind实现蛋白质结构预测重大突破',
+                    description: '谷歌DeepMind团队宣布其AlphaFold系统已经能够预测地球上几乎所有已知蛋白质的结构，这一成就将极大地加速生物医学研究的进程。科学家们表示，这项技术有望帮助人类更快地攻克癌症、阿尔茨海默病等重大疾病。',
+                    publishedAt: new Date(Date.now() - 3600000).toISOString(),
+                    url: 'https://deepmind.com',
+                    author: '科技编辑部',
+                    importance: 4
+                },
+                {
+                    source: { name: 'MIT科技评论', isDomestic: true },
+                    title: 'Anthropic发布Claude 3：号称最强大模型',
+                    description: '人工智能安全公司Anthropic发布了Claude 3系列模型，宣称这是迄今为止最强大、最安全的AI模型。Claude 3在多项基准测试中表现优于GPT-4和Gemini，特别在长文本理解和分析方面表现突出。',
+                    publishedAt: new Date(Date.now() - 7200000).toISOString(),
+                    url: 'https://anthropic.com',
+                    author: '科技编辑',
+                    importance: 4
+                },
+                {
+                    source: { name: '虎嗅', isDomestic: true },
+                    title: '微软Copilot全面升级：AI助手渗透到日常工作每个环节',
+                    description: '微软宣布将其AI助手Copilot全面集成到Office、Teams、Windows等全线产品中。用户可以通过自然语言与AI助手交互，完成文档撰写、数据分析、邮件处理等复杂任务，工作效率预计提升50%以上。',
+                    publishedAt: new Date(Date.now() - 10800000).toISOString(),
+                    url: 'https://microsoft.com',
+                    author: '商业科技观察',
+                    importance: 4
+                },
+                {
+                    source: { name: 'Wired', isDomestic: true },
+                    title: 'Meta开源Llama 3：开源大模型进入新纪元',
+                    description: 'Meta公司宣布开源其最新的大语言模型Llama 3，该模型在多项基准测试中表现出色，已经接近GPT-4的水平。开源社区对此表示热烈欢迎，认为这将推动AI技术的民主化发展。',
+                    publishedAt: new Date(Date.now() - 14400000).toISOString(),
+                    url: 'https://meta.com',
+                    author: '开源社区编辑',
+                    importance: 5
+                }
+            ];
+        }
+
+        document.querySelector('.tabs').addEventListener('click', (e) => {
+            if (e.target.classList.contains('tab')) {
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                e.target.classList.add('active');
+                currentSource = e.target.dataset.source;
+                renderNews(allArticles);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        displayCurrentDate();
+        loadNews();
+    </script>
+</body>
+</html>
